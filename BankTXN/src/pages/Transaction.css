@@ -1,0 +1,592 @@
+/* ====================== TRANSACTION PAGE ====================== */
+.txn-page {
+  min-height: 100vh;
+  background: linear-gradient(135deg, #eef2f7, #f8f9fc);
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  padding: 20px;
+  max-width: 700px;
+  margin: 0 auto;
+}
+
+/* ====================== HEADER ====================== */
+.txn-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 24px;
+  padding: 14px 20px;
+  background: #1a1a2e;
+  border-radius: 14px;
+  color: white;
+}
+
+.txn-header h2 {
+  font-size: 18px;
+  font-weight: 700;
+  color: white;
+  margin: 0;
+}
+
+.back-btn {
+  background: rgba(255, 255, 255, 0.15);
+  color: white;
+  border: none;
+  padding: 8px 14px;
+  border-radius: 8px;
+  cursor: pointer;
+  font-size: 13px;
+  transition: 0.2s;
+}
+.back-btn:hover {
+  background: rgba(255, 255, 255, 0.28);
+}
+
+.current-balance {
+  background: rgba(255, 255, 255, 0.15);
+  color: white;
+  padding: 8px 16px;
+  border-radius: 8px;
+  font-size: 13px;
+}
+.current-balance strong {
+  color: #7ed6a7;
+  font-size: 14px;
+}
+
+/* ====================== FORM SECTIONS ====================== */
+.form-section {
+  background: white;
+  border: 1.5px solid #f0f0f0;
+  border-radius: 14px;
+  padding: 20px 22px;
+  margin-bottom: 16px;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.04);
+  transition: box-shadow 0.2s;
+}
+.form-section:hover {
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.08);
+}
+
+.form-section h3 {
+  font-size: 13px;
+  font-weight: 700;
+  color: #0f3460;
+  margin-bottom: 14px;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  border-left: 4px solid #0f3460;
+  padding-left: 10px;
+}
+
+.form-row {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 12px;
+}
+
+.form-group {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.form-group label {
+  font-size: 12px;
+  font-weight: 600;
+  color: #555;
+  margin-bottom: 2px;
+}
+
+.form-group input {
+  padding: 10px 13px;
+  border: 1.5px solid #e0e0e0;
+  border-radius: 9px;
+  font-size: 14px;
+  outline: none;
+  transition: all 0.2s;
+  background: #fafafa;
+  width: 100%;
+}
+.form-group input:focus {
+  border-color: #0f3460;
+  background: white;
+  box-shadow: 0 0 0 3px rgba(15, 52, 96, 0.08);
+}
+
+.field-error {
+  color: #e05c5c;
+  font-size: 11px;
+  margin-top: 3px;
+}
+
+/* ====================== CHECKBOXES ====================== */
+.checkbox-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+}
+
+.checkbox-label {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  font-size: 13px;
+  color: #444;
+  cursor: pointer;
+  padding: 10px 12px;
+  border: 1.5px solid #f0f0f0;
+  border-radius: 9px;
+  transition: all 0.2s;
+  background: #fafafa;
+}
+.checkbox-label:hover {
+  border-color: #0f3460;
+  background: #f0f4ff;
+  color: #0f3460;
+}
+.checkbox-label input[type="checkbox"] {
+  width: 16px;
+  height: 16px;
+  cursor: pointer;
+  accent-color: #0f3460;
+}
+
+/* ====================== SUBMIT BUTTON ====================== */
+.submit-btn {
+  width: 100%;
+  padding: 15px;
+  background: linear-gradient(135deg, #0f3460, #16213e);
+  color: white;
+  border: none;
+  border-radius: 12px;
+  font-size: 15px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: all 0.2s;
+  letter-spacing: 0.3px;
+  margin-top: 4px;
+}
+.submit-btn:hover:not(:disabled) {
+  background: linear-gradient(135deg, #16213e, #0f3460);
+  transform: translateY(-1px);
+  box-shadow: 0 6px 20px rgba(15, 52, 96, 0.3);
+}
+.submit-btn:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+  transform: none;
+}
+
+/* ====================== RESULT BOX ====================== */
+.result-box {
+  margin-top: 20px;
+  padding: 18px 20px;
+  border-radius: 12px;
+  border: 1.5px solid #e0e0e0;
+  box-shadow: 0 3px 10px rgba(0, 0, 0, 0.05);
+}
+.result-box.success {
+  background: #e8f5e9;
+  border-color: #a5d6a7;
+}
+.result-box.verify {
+  background: #fff8e1;
+  border-color: #ffe082;
+}
+.result-box.blocked {
+  background: #ffebee;
+  border-color: #ef9a9a;
+}
+
+.result-status {
+  font-size: 15px;
+  font-weight: 700;
+  margin-bottom: 8px;
+  color: #1a1a2e;
+}
+
+.result-box p {
+  font-size: 14px;
+  color: #444;
+  margin: 4px 0;
+}
+
+.flag-list {
+  font-size: 12px;
+  color: #e05c5c;
+  margin-top: 10px;
+  padding-left: 16px;
+  line-height: 1.8;
+}
+
+/* ====================== OTP BOX ====================== */
+.otp-box {
+  margin-top: 20px;
+  padding: 24px;
+  background: white;
+  border-radius: 14px;
+  border: 1.5px solid #f4a261;
+  box-shadow: 0 4px 16px rgba(244, 162, 97, 0.12);
+  text-align: center;
+}
+
+.otp-box h3 {
+  font-size: 18px;
+  font-weight: 700;
+  color: #1a1a2e;
+  margin-bottom: 6px;
+}
+
+.otp-box p {
+  font-size: 13px;
+  color: #666;
+  margin-bottom: 16px;
+}
+
+.otp-row {
+  display: flex;
+  gap: 10px;
+  justify-content: center;
+  margin-bottom: 10px;
+}
+
+.otp-input {
+  padding: 12px 16px;
+  font-size: 22px;
+  letter-spacing: 10px;
+  text-align: center;
+  border: 2px solid #e0e0e0;
+  border-radius: 10px;
+  width: 170px;
+  outline: none;
+  transition: all 0.2s;
+  background: #fafafa;
+}
+.otp-input:focus {
+  border-color: #0f3460;
+  background: white;
+  box-shadow: 0 0 0 3px rgba(15, 52, 96, 0.08);
+}
+
+.verify-btn {
+  padding: 12px 22px;
+  background: #0f3460;
+  color: white;
+  border: none;
+  border-radius: 10px;
+  font-size: 14px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+.verify-btn:hover:not(:disabled) {
+  background: #16213e;
+}
+.verify-btn:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.otp-error {
+  color: #e05c5c;
+  font-size: 13px;
+  margin-top: 6px;
+  font-weight: 500;
+}
+
+.cancel-link {
+  background: none;
+  border: none;
+  color: #999;
+  font-size: 12px;
+  cursor: pointer;
+  text-decoration: underline;
+  margin-top: 10px;
+  display: block;
+}
+
+/* ====================== SUCCESS SCREEN ====================== */
+.txn-success-card {
+  background: white;
+  border-radius: 18px;
+  padding: 44px 36px;
+  max-width: 480px;
+  margin: 60px auto;
+  text-align: center;
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.10);
+}
+
+.success-icon {
+  font-size: 68px;
+  margin-bottom: 16px;
+  animation: pop 0.4s ease;
+}
+
+@keyframes pop {
+  0%   { transform: scale(0.5); opacity: 0; }
+  70%  { transform: scale(1.15); }
+  100% { transform: scale(1);   opacity: 1; }
+}
+
+.txn-success-card h2 {
+  font-size: 22px;
+  font-weight: 700;
+  color: #1a1a2e;
+  margin-bottom: 6px;
+}
+
+.txn-success-card > p {
+  color: #555;
+  font-size: 14px;
+  margin-bottom: 24px;
+}
+
+/* BALANCE UPDATE TABLE */
+.balance-update {
+  background: #f8f9fa;
+  border-radius: 12px;
+  padding: 18px;
+  margin-bottom: 16px;
+  text-align: left;
+  border: 1.5px solid #f0f0f0;
+}
+
+.balance-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 9px 0;
+  border-bottom: 1px solid #f0f0f0;
+  font-size: 14px;
+  color: #444;
+}
+.balance-row:last-child {
+  border-bottom: none;
+}
+.balance-row span:first-child {
+  color: #666;
+  font-size: 13px;
+}
+.balance-row.deducted span:last-child {
+  color: #e05c5c;
+  font-weight: 700;
+}
+.balance-row.new-bal {
+  padding-top: 12px;
+  margin-top: 4px;
+}
+.balance-row.new-bal span:first-child {
+  color: #1a1a2e;
+  font-weight: 700;
+  font-size: 14px;
+}
+.balance-row.new-bal span:last-child {
+  color: #2a9d8f;
+  font-weight: 800;
+  font-size: 18px;
+}
+
+/* FRAUD INFO BADGE */
+.fraud-info {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  background: #e8f5e9;
+  border-radius: 10px;
+  padding: 10px 16px;
+  font-size: 13px;
+  color: #2e7d32;
+  margin-bottom: 24px;
+  font-weight: 500;
+}
+
+.safe-badge {
+  background: #2a9d8f;
+  color: white;
+  padding: 4px 12px;
+  border-radius: 20px;
+  font-size: 12px;
+  font-weight: 700;
+}
+
+/* ACTION BUTTONS */
+.success-actions {
+  display: flex;
+  gap: 12px;
+  justify-content: center;
+}
+
+.btn-primary {
+  background: #0f3460;
+  color: white;
+  border: none;
+  padding: 12px 26px;
+  border-radius: 9px;
+  font-size: 14px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+.btn-primary:hover {
+  background: #16213e;
+  transform: translateY(-1px);
+}
+
+.btn-secondary {
+  background: #f5f5f5;
+  color: #333;
+  border: none;
+  padding: 12px 26px;
+  border-radius: 9px;
+  font-size: 14px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+.btn-secondary:hover {
+  background: #e8e8e8;
+}
+
+/* ====================== RESPONSIVE ====================== */
+@media (max-width: 600px) {
+  .txn-page {
+    padding: 12px;
+  }
+  .txn-header {
+    flex-direction: column;
+    gap: 10px;
+    text-align: center;
+    padding: 14px;
+  }
+  .form-row {
+    grid-template-columns: 1fr;
+  }
+  .checkbox-grid {
+    grid-template-columns: 1fr;
+  }
+  .txn-success-card {
+    padding: 28px 20px;
+    margin: 20px auto;
+  }
+  .otp-row {
+    flex-direction: column;
+    align-items: center;
+  }
+  .success-actions {
+    flex-direction: column;
+  }
+  .btn-primary,
+  .btn-secondary {
+    width: 100%;
+  }
+}
+
+/* ── Add these to your existing Transaction.css ── */
+
+/* Read-only inputs */
+.input-readonly {
+  background: #f1f5f9 !important;
+  color: #64748b !important;
+  cursor: not-allowed !important;
+  border: 1px solid #e2e8f0 !important;
+}
+
+/* Badge on section headings */
+.readonly-badge {
+  font-size: 11px;
+  font-weight: 500;
+  background: #e0f2fe;
+  color: #0369a1;
+  padding: 2px 8px;
+  border-radius: 99px;
+  margin-left: 8px;
+  vertical-align: middle;
+}
+
+/* DB badge on flags */
+.db-badge {
+  font-size: 10px;
+  background: #f1f5f9;
+  color: #94a3b8;
+  padding: 1px 6px;
+  border-radius: 99px;
+  margin-left: auto;
+}
+
+.user-badge {
+  font-size: 10px;
+  background: #fef9c3;
+  color: #a16207;
+  padding: 1px 6px;
+  border-radius: 99px;
+  margin-left: 8px;
+}
+
+/* Risk flags grid */
+.flags-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+  margin-bottom: 12px;
+}
+
+.risk-flag {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 12px;
+  border-radius: 8px;
+  font-size: 13px;
+  font-weight: 500;
+  border: 1px solid transparent;
+}
+
+.flag-ok {
+  background: #f0fdf4;
+  border-color: #bbf7d0;
+  color: #166534;
+}
+
+.flag-warn {
+  background: #fff7ed;
+  border-color: #fed7aa;
+  color: #9a3412;
+}
+
+.flag-icon  { font-size: 14px; }
+.flag-label { flex: 1; }
+
+/* User-editable flag row */
+.user-flag-row {
+  border-top: 1px dashed #e2e8f0;
+  padding-top: 12px;
+  margin-top: 4px;
+}
+
+.user-flag {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 14px;
+  font-weight: 500;
+  cursor: pointer;
+  padding: 10px 14px;
+  background: #fafafa;
+  border: 1px solid #e2e8f0;
+  border-radius: 8px;
+}
+
+.user-flag input[type="checkbox"] {
+  width: 16px;
+  height: 16px;
+  accent-color: #3b82f6;
+  cursor: pointer;
+}
+
+/* Loading text */
+.loading-text {
+  color: #94a3b8;
+  font-size: 13px;
+  padding: 8px 0;
+}

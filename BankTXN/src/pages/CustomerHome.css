@@ -1,0 +1,79 @@
+.customer-page { min-height: 100vh; background: #f0f2f5; }
+
+.customer-nav {
+  display: flex; align-items: center; justify-content: space-between;
+  background: #1a1a2e; color: white; padding: 0 32px; height: 60px;
+}
+.nav-brand { font-size: 18px; font-weight: 700; }
+.nav-right  { display: flex; align-items: center; gap: 16px; font-size: 14px; }
+.nav-right button {
+  background: rgba(255,255,255,0.15); color: white; border: none;
+  padding: 7px 16px; border-radius: 6px; cursor: pointer; font-size: 13px;
+}
+
+.customer-content { padding: 32px; max-width: 1100px; margin: 0 auto; }
+
+.welcome-banner {
+  display: flex; align-items: center; justify-content: space-between;
+  background: linear-gradient(135deg, #1a1a2e, #0f3460);
+  color: white; border-radius: 16px; padding: 28px 32px; margin-bottom: 24px;
+}
+.welcome-banner h2 { font-size: 22px; font-weight: 700; margin: 0 0 4px; }
+.welcome-banner p  { color: rgba(255,255,255,0.7); margin: 0; font-size: 14px; }
+.txn-btn {
+  background: white; color: #0f3460; border: none; padding: 12px 24px;
+  border-radius: 10px; font-size: 14px; font-weight: 700; cursor: pointer;
+  white-space: nowrap;
+}
+
+.account-cards { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 16px; margin-bottom: 24px; }
+.account-card { background: white; border-radius: 12px; padding: 24px; box-shadow: 0 2px 8px rgba(0,0,0,0.06); }
+.account-card.primary { background: linear-gradient(135deg, #0f3460, #1a1a2e); color: white; }
+.card-label   { font-size: 12px; font-weight: 600; text-transform: uppercase; opacity: 0.7; margin-bottom: 8px; }
+.card-balance { font-size: 32px; font-weight: 700; margin-bottom: 8px; }
+.card-info    { font-size: 12px; opacity: 0.7; }
+
+.stat-row-c   { display: flex; gap: 32px; margin-top: 12px; }
+.mini-label   { font-size: 12px; color: #666; margin-bottom: 4px; }
+.mini-val     { font-size: 20px; font-weight: 700; }
+.mini-val.green { color: #2a9d8f; }
+.mini-val.red   { color: #e05c5c; }
+
+.security-badges { display: flex; flex-direction: column; gap: 8px; margin-top: 12px; }
+.badge { font-size: 12px; padding: 5px 10px; border-radius: 20px; font-weight: 500; display: inline-block; }
+.badge.green { background: #e8f5e9; color: #2e7d32; }
+.badge.blue  { background: #e8f0fe; color: #0f3460; }
+
+.quick-actions { background: white; border-radius: 12px; padding: 24px; margin-bottom: 24px; box-shadow: 0 2px 8px rgba(0,0,0,0.06); }
+.quick-actions h3 { font-size: 16px; font-weight: 700; color: #1a1a2e; margin: 0 0 16px; }
+.action-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; }
+.action-card {
+  display: flex; flex-direction: column; align-items: center; gap: 8px;
+  padding: 20px 12px; border: 1.5px solid #f0f0f0; border-radius: 12px;
+  background: white; cursor: pointer; font-size: 13px; font-weight: 500;
+  color: #333; transition: all 0.2s;
+}
+.action-card:hover { border-color: #0f3460; background: #f0f4ff; color: #0f3460; }
+.action-card span:first-child { font-size: 28px; }
+
+.txn-history { background: white; border-radius: 12px; padding: 24px; box-shadow: 0 2px 8px rgba(0,0,0,0.06); }
+.txn-history h3 { font-size: 16px; font-weight: 700; color: #1a1a2e; margin: 0 0 16px; }
+.txn-list { display: flex; flex-direction: column; gap: 0; }
+.txn-item {
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 14px 0; border-bottom: 1px solid #f5f5f5;
+}
+.txn-item:last-child { border-bottom: none; }
+.txn-left   { display: flex; align-items: center; gap: 14px; }
+.txn-icon   { width: 40px; height: 40px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 18px; font-weight: 700; }
+.txn-icon.credit { background: #e8f5e9; color: #2a9d8f; }
+.txn-icon.debit  { background: #fff3f3; color: #e05c5c; }
+.txn-desc   { font-size: 14px; font-weight: 500; color: #1a1a2e; }
+.txn-date   { font-size: 12px; color: #999; margin-top: 2px; }
+.txn-right  { text-align: right; }
+.txn-amount { font-size: 15px; font-weight: 700; }
+.txn-amount.credit { color: #2a9d8f; }
+.txn-amount.debit  { color: #e05c5c; }
+.txn-status { font-size: 11px; margin-top: 4px; display: block; }
+.txn-status.success { color: #2a9d8f; }
+.txn-status.flagged { color: #f4a261; }
